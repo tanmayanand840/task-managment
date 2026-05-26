@@ -1,0 +1,103 @@
+Postman API Testing Examples:
+
+Base URL: http://localhost:8080
+
+===========================================
+1. CREATE TASK (POST /tasks)
+===========================================
+Method: POST
+URL: http://localhost:8080/tasks
+Headers: Content-Type: application/json
+Body (raw JSON):
+{
+    "title": "Complete Spring Boot Project",
+    "description": "Build a task management REST API",
+    "completed": false
+}
+
+Expected Response: 201 CREATED
+{
+    "id": 1,
+    "title": "Complete Spring Boot Project",
+    "description": "Build a task management REST API",
+    "completed": false
+}
+
+===========================================
+2. GET ALL TASKS (GET /tasks)
+===========================================
+Method: GET
+URL: http://localhost:8080/tasks
+
+Expected Response: 200 OK
+[
+    {
+        "id": 1,
+        "title": "Complete Spring Boot Project",
+        "description": "Build a task management REST API",
+        "completed": false
+    },
+    {
+        "id": 2,
+        "title": "Learn Docker",
+        "description": "Understand containerization",
+        "completed": true
+    }
+]
+
+===========================================
+3. GET TASK BY ID (GET /tasks/{id})
+===========================================
+Method: GET
+URL: http://localhost:8080/tasks/1
+
+Expected Response: 200 OK
+{
+    "id": 1,
+    "title": "Complete Spring Boot Project",
+    "description": "Build a task management REST API",
+    "completed": false
+}
+
+===========================================
+4. UPDATE TASK (PUT /tasks/{id})
+===========================================
+Method: PUT
+URL: http://localhost:8080/tasks/1
+Headers: Content-Type: application/json
+Body (raw JSON):
+{
+    "title": "Complete Spring Boot Project",
+    "description": "Build a task management REST API with MySQL",
+    "completed": true
+}
+
+Expected Response: 200 OK
+{
+    "id": 1,
+    "title": "Complete Spring Boot Project",
+    "description": "Build a task management REST API with MySQL",
+    "completed": true
+}
+
+===========================================
+5. DELETE TASK (DELETE /tasks/{id})
+===========================================
+Method: DELETE
+URL: http://localhost:8080/tasks/1
+
+Expected Response: 204 NO CONTENT
+
+===========================================
+6. GET NON-EXISTENT TASK (Error Handling)
+===========================================
+Method: GET
+URL: http://localhost:8080/tasks/999
+
+Expected Response: 404 NOT FOUND
+{
+    "timestamp": "2026-05-26T10:30:00",
+    "status": 404,
+    "error": "Not Found",
+    "message": "Task not found with id: 999"
+}

@@ -1,0 +1,79 @@
+Docker Commands:
+
+===========================================
+OPTION 1: Using Docker Compose (Recommended)
+===========================================
+
+1. Build and Start All Services:
+docker-compose up --build
+
+2. Start Services in Background:
+docker-compose up -d
+
+3. Stop All Services:
+docker-compose down
+
+4. Stop and Remove Volumes:
+docker-compose down -v
+
+5. View Logs:
+docker-compose logs -f
+
+6. View App Logs Only:
+docker-compose logs -f app
+
+7. Rebuild Application:
+docker-compose up --build app
+
+===========================================
+OPTION 2: Using Docker Commands Separately
+===========================================
+
+1. Build Spring Boot Image:
+docker build -t taskmanager-app .
+
+2. Create Network:
+docker network create taskmanager-network
+
+3. Run MySQL Container:
+docker run --name taskmanager-mysql --network taskmanager-network -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=taskdb -p 3306:3306 -d mysql:8
+
+4. Run Spring Boot Container:
+docker run --name taskmanager-app --network taskmanager-network -e SPRING_DATASOURCE_URL=jdbc:mysql://taskmanager-mysql:3306/taskdb -e SPRING_DATASOURCE_USERNAME=root -e SPRING_DATASOURCE_PASSWORD=root -p 8080:8080 -d taskmanager-app
+
+5. Check Container Status:
+docker ps
+
+6. Stop Containers:
+docker stop taskmanager-app taskmanager-mysql
+
+7. Start Containers:
+docker start taskmanager-mysql taskmanager-app
+
+8. Remove Containers:
+docker rm taskmanager-app taskmanager-mysql
+
+9. Remove Network:
+docker network rm taskmanager-network
+
+===========================================
+Useful Commands
+===========================================
+
+View Application Logs:
+docker logs -f taskmanager-app
+
+View MySQL Logs:
+docker logs -f taskmanager-mysql
+
+Access MySQL Shell:
+docker exec -it taskmanager-mysql mysql -uroot -proot taskdb
+
+Access Application Container:
+docker exec -it taskmanager-app sh
+
+Remove All Stopped Containers:
+docker container prune
+
+Remove All Unused Images:
+docker image prune -a
